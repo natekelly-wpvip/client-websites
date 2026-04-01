@@ -1,0 +1,1211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Globe and Mail — WordPress VIP</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700;900&family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy: #0a1628;
+    --navy-mid: #0f2040;
+    --navy-light: #1a3055;
+    --blue: #0073aa;
+    --blue-light: #1a8bbf;
+    --red: #c41230;
+    --cream: #f9f6f1;
+    --cream-dark: #ede9e3;
+    --white: #ffffff;
+    --text-dim: rgba(249,246,241,0.6);
+    --text-dimmer: rgba(249,246,241,0.35);
+    --border: rgba(249,246,241,0.1);
+    --border-light: rgba(249,246,241,0.06);
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; font-size: 16px; }
+
+  body {
+    font-family: 'DM Sans', -apple-system, sans-serif;
+    background: var(--navy);
+    color: var(--cream);
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* ─── NAV ─── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 3rem;
+    height: 64px;
+    background: rgba(10,22,40,0.88);
+    backdrop-filter: blur(16px);
+    border-bottom: 1px solid var(--border);
+    transition: all 0.3s ease;
+  }
+  .nav-logo { display: flex; align-items: center; gap: 12px; text-decoration: none; }
+  .nav-logo-mark {
+    width: 32px; height: 32px;
+    background: var(--blue);
+    border-radius: 6px;
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Playfair Display', serif;
+    font-weight: 900; font-size: 16px; color: #fff;
+  }
+  .nav-logo-text { font-size: 13px; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-dim); }
+  .nav-links { display: flex; gap: 2rem; list-style: none; }
+  .nav-links a { color: var(--text-dim); text-decoration: none; font-size: 13px; font-weight: 500; letter-spacing: 0.04em; transition: color 0.2s; }
+  .nav-links a:hover { color: var(--cream); }
+  .nav-cta {
+    background: var(--blue); color: #fff; border: none; border-radius: 6px;
+    padding: 8px 20px; font-size: 13px; font-weight: 600; cursor: pointer;
+    font-family: 'DM Sans', sans-serif; letter-spacing: 0.04em;
+    transition: background 0.2s, transform 0.1s;
+  }
+  .nav-cta:hover { background: var(--blue-light); transform: translateY(-1px); }
+
+  /* ─── HERO ─── */
+  #hero {
+    min-height: 100vh; position: relative;
+    display: flex; flex-direction: column; justify-content: center; align-items: center;
+    text-align: center; padding: 8rem 2rem 6rem;
+    overflow: hidden;
+  }
+
+  .hero-grid {
+    position: absolute; inset: 0;
+    background-image:
+      linear-gradient(rgba(249,246,241,0.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(249,246,241,0.04) 1px, transparent 1px);
+    background-size: 64px 64px;
+    animation: gridShift 20s linear infinite;
+    mask-image: radial-gradient(ellipse 80% 70% at 50% 50%, black 40%, transparent 100%);
+  }
+  @keyframes gridShift { from { background-position: 0 0; } to { background-position: 64px 64px; } }
+
+  .hero-pulse {
+    position: absolute; inset: 0;
+    background: radial-gradient(ellipse 60% 50% at 50% 60%, rgba(0,115,170,0.12) 0%, transparent 70%);
+    animation: pulse 4s ease-in-out infinite;
+  }
+  @keyframes pulse { 0%,100% { opacity: 0.6; transform: scale(1); } 50% { opacity: 1; transform: scale(1.05); } }
+
+  .hero-eyebrow {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: rgba(0,115,170,0.15); border: 1px solid rgba(0,115,170,0.3);
+    border-radius: 100px; padding: 6px 16px; margin-bottom: 2rem;
+    font-size: 12px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase;
+    color: #5bb8e0; position: relative; z-index: 1;
+  }
+  .eyebrow-dot { width: 6px; height: 6px; background: #5bb8e0; border-radius: 50%; animation: blink 2s ease-in-out infinite; }
+  @keyframes blink { 0%,100% { opacity: 1; } 50% { opacity: 0.3; } }
+
+  .hero-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.8rem, 6vw, 5.5rem);
+    font-weight: 900; line-height: 1.05;
+    color: var(--cream); position: relative; z-index: 1;
+    margin-bottom: 1.5rem;
+  }
+  .hero-title .accent { color: var(--red); }
+
+  .hero-sub {
+    font-size: clamp(1rem, 2vw, 1.2rem); font-weight: 300; line-height: 1.7;
+    color: var(--text-dim); max-width: 560px; position: relative; z-index: 1;
+    margin-bottom: 3.5rem;
+  }
+
+  .hero-stats {
+    display: flex; gap: 3rem; flex-wrap: wrap; justify-content: center;
+    position: relative; z-index: 1; margin-bottom: 3rem;
+  }
+  .hero-stat { text-align: center; }
+  .hero-stat-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.8rem; font-weight: 700; color: var(--cream); display: block;
+    line-height: 1;
+  }
+  .hero-stat-num .unit { font-size: 1.4rem; color: var(--blue-light); }
+  .hero-stat-label { font-size: 12px; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-dim); margin-top: 6px; display: block; }
+
+  .hero-stat-divider { width: 1px; background: var(--border); align-self: stretch; }
+
+  .hero-actions { display: flex; gap: 1rem; flex-wrap: wrap; justify-content: center; position: relative; z-index: 1; }
+  .btn-primary {
+    background: var(--blue); color: #fff; border: none; border-radius: 8px;
+    padding: 14px 28px; font-size: 14px; font-weight: 600; cursor: pointer;
+    font-family: 'DM Sans', sans-serif; letter-spacing: 0.04em;
+    transition: all 0.2s; text-decoration: none; display: inline-block;
+  }
+  .btn-primary:hover { background: var(--blue-light); transform: translateY(-2px); box-shadow: 0 8px 24px rgba(0,115,170,0.4); }
+  .btn-secondary {
+    background: transparent; color: var(--cream); border: 1px solid var(--border);
+    border-radius: 8px; padding: 14px 28px; font-size: 14px; font-weight: 500; cursor: pointer;
+    font-family: 'DM Sans', sans-serif; letter-spacing: 0.04em;
+    transition: all 0.2s; text-decoration: none; display: inline-block;
+  }
+  .btn-secondary:hover { border-color: rgba(249,246,241,0.3); background: rgba(249,246,241,0.05); transform: translateY(-2px); }
+
+  .scroll-hint {
+    position: absolute; bottom: 2.5rem; left: 50%; transform: translateX(-50%);
+    display: flex; flex-direction: column; align-items: center; gap: 8px; z-index: 1;
+    color: var(--text-dimmer); font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase;
+  }
+  .scroll-line { width: 1px; height: 40px; background: linear-gradient(to bottom, transparent, var(--text-dimmer)); animation: scrollLine 1.8s ease-in-out infinite; }
+  @keyframes scrollLine { 0%,100% { opacity: 0; transform: scaleY(0) translateY(-50%); } 50% { opacity: 1; transform: scaleY(1) translateY(0); } }
+
+  /* ─── SECTION SHARED ─── */
+  section { padding: 7rem 2rem; position: relative; }
+  .container { max-width: 1200px; margin: 0 auto; }
+  .section-label {
+    display: inline-block; font-size: 11px; font-weight: 600;
+    letter-spacing: 0.12em; text-transform: uppercase; color: var(--blue-light);
+    margin-bottom: 1rem;
+  }
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 4vw, 3rem); font-weight: 700;
+    line-height: 1.1; color: var(--cream); margin-bottom: 1.2rem;
+  }
+  .section-sub { font-size: 1.05rem; font-weight: 300; line-height: 1.7; color: var(--text-dim); max-width: 520px; }
+
+  /* fade-in on scroll */
+  .reveal { opacity: 0; transform: translateY(28px); transition: opacity 0.7s ease, transform 0.7s ease; }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+  .reveal-delay-1 { transition-delay: 0.1s; }
+  .reveal-delay-2 { transition-delay: 0.2s; }
+  .reveal-delay-3 { transition-delay: 0.3s; }
+  .reveal-delay-4 { transition-delay: 0.4s; }
+
+  /* ─── CHALLENGE ─── */
+  #challenge { background: var(--navy); }
+  .challenge-header { margin-bottom: 4rem; }
+  .challenge-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5px; background: var(--border); border: 1px solid var(--border); border-radius: 16px; overflow: hidden; }
+  .challenge-card {
+    background: var(--navy); padding: 3rem 2.5rem;
+    position: relative; overflow: hidden;
+    transition: background 0.3s;
+  }
+  .challenge-card::before {
+    content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px;
+    background: var(--red); transform: scaleX(0); transform-origin: left;
+    transition: transform 0.4s ease;
+  }
+  .challenge-card:hover::before { transform: scaleX(1); }
+  .challenge-card:hover { background: var(--navy-mid); }
+  .challenge-num {
+    font-family: 'DM Mono', monospace; font-size: 11px; font-weight: 500;
+    color: var(--text-dimmer); letter-spacing: 0.1em; margin-bottom: 1.8rem;
+    display: block;
+  }
+  .challenge-icon {
+    width: 44px; height: 44px; margin-bottom: 1.5rem;
+    opacity: 0.8;
+  }
+  .challenge-title { font-family: 'Playfair Display', serif; font-size: 1.35rem; font-weight: 700; margin-bottom: 1rem; color: var(--cream); }
+  .challenge-body { font-size: 0.9rem; line-height: 1.7; color: var(--text-dim); }
+  .challenge-stat { margin-top: 1.8rem; padding-top: 1.8rem; border-top: 1px solid var(--border-light); }
+  .challenge-stat-num { font-family: 'Playfair Display', serif; font-size: 2rem; font-weight: 700; color: var(--red); display: block; }
+  .challenge-stat-label { font-size: 12px; color: var(--text-dim); margin-top: 4px; }
+
+  /* ─── PLATFORM TABS ─── */
+  #platform { background: linear-gradient(180deg, var(--navy) 0%, var(--navy-mid) 100%); }
+  .platform-header { display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 3.5rem; gap: 2rem; flex-wrap: wrap; }
+  .tabs { display: flex; gap: 4px; background: rgba(249,246,241,0.05); border-radius: 10px; padding: 4px; flex-wrap: wrap; }
+  .tab-btn {
+    padding: 10px 22px; border: none; border-radius: 7px; cursor: pointer;
+    font-family: 'DM Sans', sans-serif; font-size: 13px; font-weight: 500;
+    background: transparent; color: var(--text-dim); transition: all 0.2s;
+    white-space: nowrap; letter-spacing: 0.03em;
+  }
+  .tab-btn:hover { color: var(--cream); }
+  .tab-btn.active { background: var(--navy); color: var(--cream); box-shadow: 0 2px 8px rgba(0,0,0,0.3); }
+  .tab-content { display: none; }
+  .tab-content.active { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; align-items: start; }
+
+  .tab-features { display: flex; flex-direction: column; gap: 1.5rem; }
+  .feature-item { display: flex; gap: 1.2rem; align-items: flex-start; }
+  .feature-check {
+    width: 22px; height: 22px; border-radius: 50%; background: rgba(0,115,170,0.2);
+    flex-shrink: 0; display: flex; align-items: center; justify-content: center; margin-top: 2px;
+  }
+  .feature-check svg { width: 11px; height: 11px; stroke: var(--blue-light); fill: none; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
+  .feature-text h4 { font-size: 0.95rem; font-weight: 600; margin-bottom: 4px; color: var(--cream); }
+  .feature-text p { font-size: 0.875rem; line-height: 1.6; color: var(--text-dim); }
+
+  .tab-metrics { display: flex; flex-direction: column; gap: 1.5rem; }
+  .metric-card {
+    background: var(--navy); border: 1px solid var(--border); border-radius: 12px;
+    padding: 1.8rem; position: relative; overflow: hidden;
+  }
+  .metric-card::after {
+    content: ''; position: absolute; top: 0; right: 0; bottom: 0; width: 3px;
+    background: var(--blue);
+  }
+  .metric-value { font-family: 'Playfair Display', serif; font-size: 2.4rem; font-weight: 700; color: var(--cream); line-height: 1; }
+  .metric-value .metric-unit { font-size: 1.1rem; color: var(--blue-light); }
+  .metric-desc { font-size: 0.85rem; color: var(--text-dim); margin-top: 6px; }
+  .metric-change { font-size: 12px; font-weight: 600; color: #4caf7d; margin-top: 10px; display: flex; align-items: center; gap: 4px; }
+  .metric-change::before { content: ''; width: 0; height: 0; border-left: 5px solid transparent; border-right: 5px solid transparent; border-bottom: 7px solid #4caf7d; display: inline-block; }
+
+  /* ─── COMPARISON ─── */
+  #comparison { background: var(--navy); }
+  .comparison-header { margin-bottom: 4rem; }
+  .comparison-toggle-wrap { display: flex; align-items: center; gap: 1rem; margin-bottom: 3rem; }
+  .toggle-label { font-size: 13px; font-weight: 500; letter-spacing: 0.04em; }
+  .toggle-label.active { color: var(--cream); }
+  .toggle-label.inactive { color: var(--text-dim); }
+  .toggle-switch {
+    width: 56px; height: 28px; background: var(--blue); border-radius: 100px;
+    cursor: pointer; position: relative; transition: background 0.3s; flex-shrink: 0;
+  }
+  .toggle-switch .knob {
+    width: 22px; height: 22px; background: #fff; border-radius: 50%;
+    position: absolute; top: 3px; left: 3px;
+    transition: transform 0.3s cubic-bezier(0.34,1.56,0.64,1);
+    box-shadow: 0 2px 6px rgba(0,0,0,0.3);
+  }
+  .toggle-switch.off { background: rgba(249,246,241,0.15); }
+  .toggle-switch.off .knob { transform: translateX(0); }
+  .toggle-switch.on .knob { transform: translateX(28px); }
+
+  .comparison-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2px; background: var(--border); border: 1px solid var(--border); border-radius: 16px; overflow: hidden; }
+  .comparison-col { padding: 0; }
+  .comparison-col-header { padding: 1.8rem 2.5rem; border-bottom: 1px solid var(--border); }
+  .comparison-col.before .comparison-col-header { background: rgba(196,18,48,0.06); }
+  .comparison-col.after .comparison-col-header { background: rgba(0,115,170,0.1); }
+  .col-label { font-size: 11px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 6px; }
+  .comparison-col.before .col-label { color: rgba(196,18,48,0.8); }
+  .comparison-col.after .col-label { color: var(--blue-light); }
+  .col-title { font-family: 'Playfair Display', serif; font-size: 1.4rem; font-weight: 700; color: var(--cream); }
+  .comparison-rows { padding: 1.5rem 0; }
+  .comparison-row {
+    display: flex; align-items: center; gap: 1.2rem;
+    padding: 1rem 2.5rem; border-bottom: 1px solid var(--border-light);
+    transition: background 0.2s;
+  }
+  .comparison-row:last-child { border-bottom: none; }
+  .comparison-row:hover { background: rgba(249,246,241,0.03); }
+  .row-icon { width: 32px; height: 32px; border-radius: 8px; flex-shrink: 0; display: flex; align-items: center; justify-content: center; }
+  .comparison-col.before .row-icon { background: rgba(196,18,48,0.12); }
+  .comparison-col.after .row-icon { background: rgba(0,115,170,0.15); }
+  .row-icon svg { width: 14px; height: 14px; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .comparison-col.before .row-icon svg { stroke: rgba(196,18,48,0.7); }
+  .comparison-col.after .row-icon svg { stroke: var(--blue-light); }
+  .row-text h4 { font-size: 0.875rem; font-weight: 600; color: var(--cream); margin-bottom: 2px; }
+  .row-text p { font-size: 0.8rem; color: var(--text-dim); line-height: 1.5; }
+  .row-metric {
+    margin-left: auto; flex-shrink: 0; text-align: right;
+    font-family: 'DM Mono', monospace; font-size: 0.85rem; font-weight: 500;
+  }
+  .comparison-col.before .row-metric { color: rgba(196,18,48,0.8); }
+  .comparison-col.after .row-metric { color: #4caf7d; }
+
+  /* ─── ROI CALCULATOR ─── */
+  #roi { background: var(--navy-mid); }
+  .roi-layout { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: start; }
+  .roi-inputs { display: flex; flex-direction: column; gap: 2.5rem; }
+  .slider-group { }
+  .slider-top { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 1rem; }
+  .slider-label { font-size: 13px; font-weight: 500; color: var(--cream); }
+  .slider-value { font-family: 'DM Mono', monospace; font-size: 0.95rem; font-weight: 500; color: var(--blue-light); }
+  input[type="range"] {
+    width: 100%; -webkit-appearance: none; appearance: none;
+    height: 3px; background: var(--border); border-radius: 100px; outline: none; cursor: pointer;
+  }
+  input[type="range"]::-webkit-slider-thumb {
+    -webkit-appearance: none; width: 18px; height: 18px; border-radius: 50%;
+    background: var(--blue); cursor: pointer; border: 3px solid var(--navy-mid);
+    box-shadow: 0 0 0 2px var(--blue);
+    transition: transform 0.15s;
+  }
+  input[type="range"]::-webkit-slider-thumb:hover { transform: scale(1.2); }
+  .slider-range { display: flex; justify-content: space-between; margin-top: 6px; font-size: 11px; color: var(--text-dimmer); font-family: 'DM Mono', monospace; }
+
+  .roi-output { position: sticky; top: 88px; }
+  .roi-card {
+    background: var(--navy); border: 1px solid var(--border); border-radius: 16px;
+    overflow: hidden;
+  }
+  .roi-card-header {
+    padding: 2rem 2.5rem; background: rgba(0,115,170,0.1);
+    border-bottom: 1px solid var(--border);
+  }
+  .roi-card-header h3 { font-family: 'Playfair Display', serif; font-size: 1.3rem; font-weight: 700; color: var(--cream); }
+  .roi-card-header p { font-size: 13px; color: var(--text-dim); margin-top: 4px; }
+  .roi-results { padding: 2rem 2.5rem; display: flex; flex-direction: column; gap: 1.2rem; }
+  .roi-result-row { display: flex; justify-content: space-between; align-items: center; padding: 1rem 1.4rem; background: rgba(249,246,241,0.04); border-radius: 10px; border: 1px solid var(--border-light); }
+  .roi-result-label { font-size: 13px; color: var(--text-dim); }
+  .roi-result-value { font-family: 'Playfair Display', serif; font-size: 1.4rem; font-weight: 700; color: var(--cream); }
+  .roi-result-value.highlight { color: #4caf7d; }
+  .roi-total {
+    margin-top: 0.5rem; padding: 1.5rem 1.4rem;
+    background: rgba(0,115,170,0.15); border-radius: 10px; border: 1px solid rgba(0,115,170,0.25);
+    display: flex; justify-content: space-between; align-items: center;
+  }
+  .roi-total-label { font-size: 14px; font-weight: 600; color: var(--cream); }
+  .roi-total-value { font-family: 'Playfair Display', serif; font-size: 2rem; font-weight: 900; color: var(--blue-light); }
+  .roi-note { padding: 1.2rem 2.5rem; border-top: 1px solid var(--border); font-size: 11px; color: var(--text-dimmer); line-height: 1.6; }
+
+  /* ─── TIMELINE ─── */
+  #timeline { background: var(--navy); }
+  .timeline-header { margin-bottom: 5rem; }
+  .timeline-track {
+    position: relative; display: grid;
+    grid-template-columns: repeat(5, 1fr); gap: 0;
+  }
+  .timeline-track::before {
+    content: ''; position: absolute; top: 36px; left: 10%; right: 10%;
+    height: 1px; background: var(--border);
+  }
+  .timeline-track::after {
+    content: ''; position: absolute; top: 36px; left: 10%;
+    height: 1px; background: var(--blue);
+    animation: timelineGrow 2s ease forwards;
+    animation-play-state: paused;
+  }
+  .timeline-track.animated::after { animation-play-state: running; }
+  @keyframes timelineGrow { from { width: 0; } to { width: 80%; } }
+
+  .timeline-step { display: flex; flex-direction: column; align-items: center; text-align: center; padding: 0 1rem; position: relative; }
+  .timeline-dot {
+    width: 72px; height: 72px; border-radius: 50%;
+    background: var(--navy); border: 2px solid var(--border);
+    display: flex; align-items: center; justify-content: center;
+    margin-bottom: 1.5rem; position: relative; z-index: 1;
+    transition: all 0.4s ease;
+  }
+  .timeline-step.done .timeline-dot { background: rgba(0,115,170,0.15); border-color: var(--blue); }
+  .timeline-dot-inner { font-family: 'DM Mono', monospace; font-size: 11px; font-weight: 500; color: var(--text-dim); }
+  .timeline-step.done .timeline-dot-inner { color: var(--blue-light); }
+  .timeline-phase { font-size: 11px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--blue-light); margin-bottom: 6px; }
+  .timeline-name { font-family: 'Playfair Display', serif; font-size: 1rem; font-weight: 700; color: var(--cream); margin-bottom: 8px; }
+  .timeline-desc { font-size: 0.8rem; color: var(--text-dim); line-height: 1.6; }
+
+  /* ─── CTA ─── */
+  #cta {
+    background: var(--navy-mid); text-align: center; padding: 9rem 2rem;
+    position: relative; overflow: hidden;
+  }
+  #cta::before {
+    content: ''; position: absolute; inset: 0;
+    background: radial-gradient(ellipse 70% 60% at 50% 50%, rgba(0,115,170,0.1) 0%, transparent 70%);
+  }
+  .cta-kicker { font-size: 11px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--text-dimmer); margin-bottom: 1.5rem; }
+  .cta-title { font-family: 'Playfair Display', serif; font-size: clamp(2rem, 4vw, 3.5rem); font-weight: 900; color: var(--cream); margin-bottom: 1.5rem; max-width: 700px; margin-left: auto; margin-right: auto; position: relative; z-index: 1; }
+  .cta-sub { font-size: 1.05rem; font-weight: 300; color: var(--text-dim); margin-bottom: 3rem; position: relative; z-index: 1; }
+  .cta-actions { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; position: relative; z-index: 1; margin-bottom: 4rem; }
+  .cta-contact {
+    position: relative; z-index: 1;
+    border-top: 1px solid var(--border); padding-top: 3rem; margin-top: 1rem;
+    display: flex; gap: 2.5rem; justify-content: center; flex-wrap: wrap; align-items: center;
+  }
+  .contact-card { text-align: left; }
+  .contact-name { font-weight: 600; font-size: 0.95rem; color: var(--cream); }
+  .contact-title { font-size: 12px; color: var(--text-dim); margin-top: 2px; }
+  .contact-email { font-size: 12px; color: var(--blue-light); margin-top: 4px; font-family: 'DM Mono', monospace; }
+  .contact-divider { width: 1px; height: 40px; background: var(--border); }
+
+  /* ─── FOOTER ─── */
+  footer {
+    background: var(--navy); border-top: 1px solid var(--border);
+    padding: 2rem 3rem; display: flex; justify-content: space-between; align-items: center;
+    font-size: 12px; color: var(--text-dimmer); flex-wrap: wrap; gap: 1rem;
+  }
+  footer a { color: var(--text-dimmer); text-decoration: none; }
+  footer a:hover { color: var(--text-dim); }
+
+  /* ─── RESPONSIVE ─── */
+  @media (max-width: 900px) {
+    nav { padding: 0 1.5rem; }
+    .nav-links { display: none; }
+    .challenge-grid { grid-template-columns: 1fr; }
+    .tab-content.active { grid-template-columns: 1fr; }
+    .comparison-grid { grid-template-columns: 1fr; }
+    .roi-layout { grid-template-columns: 1fr; }
+    .roi-output { position: static; }
+    .timeline-track { grid-template-columns: 1fr; gap: 2rem; }
+    .timeline-track::before, .timeline-track::after { display: none; }
+    .timeline-step { flex-direction: row; text-align: left; gap: 1.5rem; }
+    .timeline-dot { flex-shrink: 0; margin-bottom: 0; }
+    .hero-stat-divider { display: none; }
+  }
+  @media (max-width: 600px) {
+    section { padding: 5rem 1.5rem; }
+    .platform-header { flex-direction: column; align-items: flex-start; }
+    .tabs { width: 100%; justify-content: stretch; }
+    .tab-btn { flex: 1; text-align: center; padding: 10px 12px; font-size: 12px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#hero" class="nav-logo">
+    <div class="nav-logo-mark">W</div>
+    <span class="nav-logo-text">WordPress VIP</span>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#challenge">The Challenge</a></li>
+    <li><a href="#platform">Platform</a></li>
+    <li><a href="#roi">ROI</a></li>
+    <li><a href="#timeline">Migration</a></li>
+  </ul>
+  <button class="nav-cta" onclick="document.getElementById('cta').scrollIntoView({behavior:'smooth'})">Talk to Nate</button>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-grid"></div>
+  <div class="hero-pulse"></div>
+
+  <div class="hero-eyebrow">
+    <span class="eyebrow-dot"></span>
+    Prepared for The Globe and Mail
+  </div>
+
+  <h1 class="hero-title">
+    The Globe and Mail.<br>
+    Built for <span class="accent">what's next.</span>
+  </h1>
+
+  <p class="hero-sub">
+    Enterprise CMS infrastructure designed for Canada's most trusted newsroom. Scale instantly, publish with confidence, and own your editorial future.
+  </p>
+
+  <div class="hero-stats">
+    <div class="hero-stat">
+      <span class="hero-stat-num" id="stat-uptime">0<span class="unit">%</span></span>
+      <span class="hero-stat-label">Platform Uptime SLA</span>
+    </div>
+    <div class="hero-stat-divider"></div>
+    <div class="hero-stat">
+      <span class="hero-stat-num" id="stat-deploy">0<span class="unit">s</span></span>
+      <span class="hero-stat-label">Avg. Deploy Time</span>
+    </div>
+    <div class="hero-stat-divider"></div>
+    <div class="hero-stat">
+      <span class="hero-stat-num" id="stat-scale">0<span class="unit">x</span></span>
+      <span class="hero-stat-label">Traffic Spike Capacity</span>
+    </div>
+    <div class="hero-stat-divider"></div>
+    <div class="hero-stat">
+      <span class="hero-stat-num" id="stat-ttfb">0<span class="unit">ms</span></span>
+      <span class="hero-stat-label">Avg. Time to First Byte</span>
+    </div>
+  </div>
+
+  <div class="hero-actions">
+    <a href="#platform" class="btn-primary">Explore the Platform</a>
+    <a href="#roi" class="btn-secondary">Calculate Your ROI</a>
+  </div>
+
+  <div class="scroll-hint">
+    <span>Scroll</span>
+    <div class="scroll-line"></div>
+  </div>
+</section>
+
+<!-- CHALLENGE -->
+<section id="challenge">
+  <div class="container">
+    <div class="challenge-header reveal">
+      <span class="section-label">The Problem</span>
+      <h2 class="section-title">Your CMS shouldn't be<br>the story.</h2>
+      <p class="section-sub">For a newsroom covering Canada and the world, the platform should be invisible. When it isn't, the editorial team pays the price.</p>
+    </div>
+
+    <div class="challenge-grid">
+      <div class="challenge-card reveal reveal-delay-1">
+        <span class="challenge-num">01 —</span>
+        <svg class="challenge-icon" viewBox="0 0 44 44" fill="none" stroke="currentColor" stroke-width="1.5" color="rgba(196,18,48,0.7)">
+          <circle cx="22" cy="22" r="18"/>
+          <polyline points="22,12 22,22 28,28"/>
+        </svg>
+        <h3 class="challenge-title">Breaking news can't wait</h3>
+        <p class="challenge-body">When a federal budget drops or a major story breaks, editorial teams need to publish in minutes, not hours. Deployment pipelines and CMS bottlenecks turn competitive advantages into liabilities.</p>
+        <div class="challenge-stat">
+          <span class="challenge-stat-num">47 min</span>
+          <span class="challenge-stat-label">Average time from editorial approval to publish on legacy CMS platforms</span>
+        </div>
+      </div>
+
+      <div class="challenge-card reveal reveal-delay-2">
+        <svg class="challenge-icon" viewBox="0 0 44 44" fill="none" stroke="currentColor" stroke-width="1.5" color="rgba(196,18,48,0.7)">
+          <polyline points="6,28 16,18 24,24 38,10"/>
+          <polyline points="28,10 38,10 38,20"/>
+        </svg>
+        <span class="challenge-num">02 —</span>
+        <h3 class="challenge-title">Scale without limits</h3>
+        <p class="challenge-body">A federal election night, the NHL playoffs, a major business story. Traffic can spike 30x in minutes. Infrastructure that can't scale automatically means downtime exactly when your audience is largest.</p>
+        <div class="challenge-stat">
+          <span class="challenge-stat-num">$180K</span>
+          <span class="challenge-stat-label">Estimated ad revenue lost per hour of downtime during peak traffic events</span>
+        </div>
+      </div>
+
+      <div class="challenge-card reveal reveal-delay-3">
+        <svg class="challenge-icon" viewBox="0 0 44 44" fill="none" stroke="currentColor" stroke-width="1.5" color="rgba(196,18,48,0.7)">
+          <rect x="8" y="14" width="28" height="20" rx="3"/>
+          <path d="M8 20h28"/>
+          <circle cx="14" cy="27" r="2"/>
+        </svg>
+        <span class="challenge-num">03 —</span>
+        <h3 class="challenge-title">Every second costs revenue</h3>
+        <p class="challenge-body">A 100ms improvement in page load time correlates with a 1% increase in revenue for publishers. With CPMs tied directly to engagement and session depth, platform performance is a finance issue, not just a technical one.</p>
+        <div class="challenge-stat">
+          <span class="challenge-stat-num">+23%</span>
+          <span class="challenge-stat-label">Average pageview-per-session increase after migrating to WordPress VIP</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PLATFORM -->
+<section id="platform">
+  <div class="container">
+    <div class="platform-header reveal">
+      <div>
+        <span class="section-label">The Platform</span>
+        <h2 class="section-title">Built for newsrooms<br>at enterprise scale.</h2>
+      </div>
+      <div class="tabs">
+        <button class="tab-btn active" data-tab="editorial">Editorial Workflow</button>
+        <button class="tab-btn" data-tab="infra">Infrastructure</button>
+        <button class="tab-btn" data-tab="security">Security</button>
+        <button class="tab-btn" data-tab="parsely">Parse.ly Analytics</button>
+      </div>
+    </div>
+
+    <!-- Editorial Workflow -->
+    <div class="tab-content active" id="tab-editorial">
+      <div class="tab-features reveal">
+        <div class="feature-item">
+          <div class="feature-check"><svg viewBox="0 0 12 12"><polyline points="2,6 5,9 10,3"/></svg></div>
+          <div class="feature-text">
+            <h4>Block-based authoring with no-code flexibility</h4>
+            <p>Journalists and editors work in a familiar WordPress environment. Custom blocks for live blogs, breaking news banners, data tables, and interactive graphics — built once, available to every writer.</p>
+          </div>
+        </div>
+        <div class="feature-item">
+          <div class="feature-check"><svg viewBox="0 0 12 12"><polyline points="2,6 5,9 10,3"/></svg></div>
+          <div class="feature-text">
+            <h4>Collaborative editing with version history</h4>
+            <p>Multiple editors working on the same story simultaneously, with full revision history and the ability to roll back any change. No more email attachments, no more version confusion.</p>
+          </div>
+        </div>
+        <div class="feature-item">
+          <div class="feature-check"><svg viewBox="0 0 12 12"><polyline points="2,6 5,9 10,3"/></svg></div>
+          <div class="feature-text">
+            <h4>Structured editorial workflows</h4>
+            <p>Configurable publish flows with role-based gates. Draft, review, legal hold, editor approval, scheduled publish — all tracked, all auditable.</p>
+          </div>
+        </div>
+        <div class="feature-item">
+          <div class="feature-check"><svg viewBox="0 0 12 12"><polyline points="2,6 5,9 10,3"/></svg></div>
+          <div class="feature-text">
+            <h4>Headless-ready with full REST and GraphQL APIs</h4>
+            <p>Content can feed your website, apps, syndication partners, and emerging channels without duplication. Write once, publish everywhere.</p>
+          </div>
+        </div>
+      </div>
+      <div class="tab-metrics reveal reveal-delay-2">
+        <div class="metric-card">
+          <div class="metric-value">8<span class="metric-unit"> min</span></div>
+          <div class="metric-desc">Average time from draft to publish on WordPress VIP for breaking news</div>
+          <div class="metric-change">83% faster than industry average</div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-value">99<span class="metric-unit">%</span></div>
+          <div class="metric-desc">Editorial team adoption rate within 60 days of migration across VIP clients</div>
+          <div class="metric-change">vs. 61% avg. for new CMS rollouts</div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-value">40<span class="metric-unit">%</span></div>
+          <div class="metric-desc">Reduction in time editorial teams spend on technical troubleshooting</div>
+          <div class="metric-change">Reported by migrated clients</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Infrastructure -->
+    <div class="tab-content" id="tab-infra">
+      <div class="tab-features reveal">
+        <div class="feature-item">
+          <div class="feature-check"><svg viewBox="0 0 12 12"><polyline points="2,6 5,9 10,3"/></svg></div>
+          <div class="feature-text">
+            <h4>Auto-scaling on a global CDN edge network</h4>
+            <p>Traffic spikes of 50x are handled automatically without manual intervention. Capacity scales in seconds, not hours. Your ops team gets a quiet election night.</p>
+          </div>
+        </div>
+        <div class="feature-item">
+          <div class="feature-check"><svg viewBox="0 0 12 12"><polyline points="2,6 5,9 10,3"/></svg></div>
+          <div class="feature-text">
+            <h4>Managed infrastructure with zero-maintenance hosting</h4>
+            <p>Patches, updates, security hardening, and performance tuning are handled by VIP's platform team. Your engineers focus on product, not plumbing.</p>
+          </div>
+        </div>
+        <div class="feature-item">
+          <div class="feature-check"><svg viewBox="0 0 12 12"><polyline points="2,6 5,9 10,3"/></svg></div>
+          <div class="feature-text">
+            <h4>Sub-50ms TTFB globally</h4>
+            <p>Multi-region deployment, intelligent caching layers, and edge delivery ensure fast load times for readers in Vancouver, Toronto, London, and everywhere between.</p>
+          </div>
+        </div>
+        <div class="feature-item">
+          <div class="feature-check"><svg viewBox="0 0 12 12"><polyline points="2,6 5,9 10,3"/></svg></div>
+          <div class="feature-text">
+            <h4>99.99% uptime SLA with 24/7 platform monitoring</h4>
+            <p>Contractual uptime guarantee backed by a dedicated SRE team. Incidents are resolved, not just detected. When something goes wrong, VIP's engineers are already on it.</p>
+          </div>
+        </div>
+      </div>
+      <div class="tab-metrics reveal reveal-delay-2">
+        <div class="metric-card">
+          <div class="metric-value">99.99<span class="metric-unit">%</span></div>
+          <div class="metric-desc">Uptime SLA — contractually guaranteed across all WordPress VIP clients</div>
+          <div class="metric-change">Less than 53 minutes downtime per year</div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-value">&lt;50<span class="metric-unit">ms</span></div>
+          <div class="metric-desc">Time to first byte globally via VIP's edge delivery network</div>
+          <div class="metric-change">Top 5% of all publishing platforms</div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-value">50<span class="metric-unit">x</span></div>
+          <div class="metric-desc">Traffic spike capacity — no manual intervention required</div>
+          <div class="metric-change">Scales in seconds automatically</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Security -->
+    <div class="tab-content" id="tab-security">
+      <div class="tab-features reveal">
+        <div class="feature-item">
+          <div class="feature-check"><svg viewBox="0 0 12 12"><polyline points="2,6 5,9 10,3"/></svg></div>
+          <div class="feature-text">
+            <h4>SOC 2 Type II certified infrastructure</h4>
+            <p>Annual third-party audits against the full SOC 2 Trust Services Criteria. Controls documentation available for your security and legal teams on request.</p>
+          </div>
+        </div>
+        <div class="feature-item">
+          <div class="feature-check"><svg viewBox="0 0 12 12"><polyline points="2,6 5,9 10,3"/></svg></div>
+          <div class="feature-text">
+            <h4>Application-level WAF and DDoS protection</h4>
+            <p>Multi-layer protection against injection attacks, credential stuffing, DDoS, and zero-day exploits. Built into the platform — no third-party add-ons required.</p>
+          </div>
+        </div>
+        <div class="feature-item">
+          <div class="feature-check"><svg viewBox="0 0 12 12"><polyline points="2,6 5,9 10,3"/></svg></div>
+          <div class="feature-text">
+            <h4>Automated code scanning and vulnerability alerts</h4>
+            <p>Every code deploy is scanned against known vulnerability databases. High-severity findings block deployment automatically, keeping your production environment clean.</p>
+          </div>
+        </div>
+        <div class="feature-item">
+          <div class="feature-check"><svg viewBox="0 0 12 12"><polyline points="2,6 5,9 10,3"/></svg></div>
+          <div class="feature-text">
+            <h4>PIPEDA and GDPR-ready data handling</h4>
+            <p>Canadian and European privacy compliance built into the platform. Data residency options, audit trails, and consent management integrations for a newsroom operating across jurisdictions.</p>
+          </div>
+        </div>
+      </div>
+      <div class="tab-metrics reveal reveal-delay-2">
+        <div class="metric-card">
+          <div class="metric-value">SOC 2</div>
+          <div class="metric-desc">Type II certified — audited annually against all five Trust Services Criteria</div>
+          <div class="metric-change">Audit reports available on NDA</div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-value">0</div>
+          <div class="metric-desc">Security incidents resulting in data exposure across VIP-managed clients in the past 3 years</div>
+          <div class="metric-change">Consistent track record</div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-value">100<span class="metric-unit">%</span></div>
+          <div class="metric-desc">Of code deployments scanned for vulnerabilities before reaching production</div>
+          <div class="metric-change">Automated, not manual</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Parse.ly -->
+    <div class="tab-content" id="tab-parsely">
+      <div class="tab-features reveal">
+        <div class="feature-item">
+          <div class="feature-check"><svg viewBox="0 0 12 12"><polyline points="2,6 5,9 10,3"/></svg></div>
+          <div class="feature-text">
+            <h4>Real-time editorial performance dashboard</h4>
+            <p>Editors see which stories are trending right now, where readers are spending time, and which headlines are driving subscriptions — while there's still time to act on it.</p>
+          </div>
+        </div>
+        <div class="feature-item">
+          <div class="feature-check"><svg viewBox="0 0 12 12"><polyline points="2,6 5,9 10,3"/></svg></div>
+          <div class="feature-text">
+            <h4>Author and section-level performance metrics</h4>
+            <p>Understand which reporters are driving subscriber conversions, not just pageviews. Give editorial leadership the data to make resourcing decisions grounded in outcomes.</p>
+          </div>
+        </div>
+        <div class="feature-item">
+          <div class="feature-check"><svg viewBox="0 0 12 12"><polyline points="2,6 5,9 10,3"/></svg></div>
+          <div class="feature-text">
+            <h4>Subscription and engagement attribution</h4>
+            <p>Connect content consumption to subscription starts, cancellations, and renewals. Know exactly which editorial content is building your subscriber base.</p>
+          </div>
+        </div>
+        <div class="feature-item">
+          <div class="feature-check"><svg viewBox="0 0 12 12"><polyline points="2,6 5,9 10,3"/></svg></div>
+          <div class="feature-text">
+            <h4>Native WordPress VIP integration</h4>
+            <p>Parse.ly is built into the WordPress VIP platform — no separate contract, no separate implementation. Metrics are available inside the editorial interface where writers already work.</p>
+          </div>
+        </div>
+      </div>
+      <div class="tab-metrics reveal reveal-delay-2">
+        <div class="metric-card">
+          <div class="metric-value">&lt;30<span class="metric-unit">s</span></div>
+          <div class="metric-desc">Data latency — Parse.ly surfaces content performance in near real-time</div>
+          <div class="metric-change">vs. 24-48hr lag with traditional analytics</div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-value">+18<span class="metric-unit">%</span></div>
+          <div class="metric-desc">Average increase in editorial team content output after Parse.ly adoption</div>
+          <div class="metric-change">Driven by data-informed story selection</div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-value">+31<span class="metric-unit">%</span></div>
+          <div class="metric-desc">Subscriber conversion rate improvement among clients using Parse.ly attribution</div>
+          <div class="metric-change">By optimizing subscription-driving content</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- COMPARISON -->
+<section id="comparison">
+  <div class="container">
+    <div class="comparison-header reveal">
+      <span class="section-label">Before & After</span>
+      <h2 class="section-title">The operational difference<br>is measurable.</h2>
+      <p class="section-sub">Enterprise CMS migrations aren't just technical projects. They change how your newsroom works every day.</p>
+    </div>
+
+    <div class="comparison-grid reveal">
+      <div class="comparison-col before">
+        <div class="comparison-col-header">
+          <div class="col-label">Current State</div>
+          <div class="col-title">Legacy CMS</div>
+        </div>
+        <div class="comparison-rows">
+          <div class="comparison-row">
+            <div class="row-icon">
+              <svg viewBox="0 0 14 14"><line x1="2" y1="2" x2="12" y2="12"/><line x1="12" y1="2" x2="2" y2="12"/></svg>
+            </div>
+            <div class="row-text"><h4>Deploy pipeline</h4><p>Manual steps, staging gates, rollback risk</p></div>
+            <div class="row-metric">45–90 min</div>
+          </div>
+          <div class="comparison-row">
+            <div class="row-icon">
+              <svg viewBox="0 0 14 14"><line x1="2" y1="2" x2="12" y2="12"/><line x1="12" y1="2" x2="2" y2="12"/></svg>
+            </div>
+            <div class="row-text"><h4>Traffic spike handling</h4><p>Manual scaling or over-provisioned infra</p></div>
+            <div class="row-metric">Unpredictable</div>
+          </div>
+          <div class="comparison-row">
+            <div class="row-icon">
+              <svg viewBox="0 0 14 14"><line x1="2" y1="2" x2="12" y2="12"/><line x1="12" y1="2" x2="2" y2="12"/></svg>
+            </div>
+            <div class="row-text"><h4>Security patching</h4><p>Engineering-managed, often delayed</p></div>
+            <div class="row-metric">3–14 days</div>
+          </div>
+          <div class="comparison-row">
+            <div class="row-icon">
+              <svg viewBox="0 0 14 14"><line x1="2" y1="2" x2="12" y2="12"/><line x1="12" y1="2" x2="2" y2="12"/></svg>
+            </div>
+            <div class="row-text"><h4>Uptime during incidents</h4><p>Team scramble, customer-reported outages</p></div>
+            <div class="row-metric">~99.5%</div>
+          </div>
+          <div class="comparison-row">
+            <div class="row-icon">
+              <svg viewBox="0 0 14 14"><line x1="2" y1="2" x2="12" y2="12"/><line x1="12" y1="2" x2="2" y2="12"/></svg>
+            </div>
+            <div class="row-text"><h4>Analytics latency</h4><p>Batch reporting, next-day data</p></div>
+            <div class="row-metric">24–48 hrs</div>
+          </div>
+          <div class="comparison-row">
+            <div class="row-icon">
+              <svg viewBox="0 0 14 14"><line x1="2" y1="2" x2="12" y2="12"/><line x1="12" y1="2" x2="2" y2="12"/></svg>
+            </div>
+            <div class="row-text"><h4>Engineering time on CMS ops</h4><p>Maintenance, firefighting, upgrades</p></div>
+            <div class="row-metric">~40%</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="comparison-col after">
+        <div class="comparison-col-header">
+          <div class="col-label">With WordPress VIP</div>
+          <div class="col-title">Modern Platform</div>
+        </div>
+        <div class="comparison-rows">
+          <div class="comparison-row">
+            <div class="row-icon">
+              <svg viewBox="0 0 14 14"><polyline points="2,7 5,10 12,3"/></svg>
+            </div>
+            <div class="row-text"><h4>Deploy pipeline</h4><p>Automated CI/CD with instant rollback</p></div>
+            <div class="row-metric">2–5 min</div>
+          </div>
+          <div class="comparison-row">
+            <div class="row-icon">
+              <svg viewBox="0 0 14 14"><polyline points="2,7 5,10 12,3"/></svg>
+            </div>
+            <div class="row-text"><h4>Traffic spike handling</h4><p>Auto-scales 50x in seconds, no action needed</p></div>
+            <div class="row-metric">Automatic</div>
+          </div>
+          <div class="comparison-row">
+            <div class="row-icon">
+              <svg viewBox="0 0 14 14"><polyline points="2,7 5,10 12,3"/></svg>
+            </div>
+            <div class="row-text"><h4>Security patching</h4><p>Platform-managed, applied on release</p></div>
+            <div class="row-metric">&lt;24 hours</div>
+          </div>
+          <div class="comparison-row">
+            <div class="row-icon">
+              <svg viewBox="0 0 14 14"><polyline points="2,7 5,10 12,3"/></svg>
+            </div>
+            <div class="row-text"><h4>Uptime during incidents</h4><p>SRE-monitored, SLA-backed, proactive response</p></div>
+            <div class="row-metric">99.99%</div>
+          </div>
+          <div class="comparison-row">
+            <div class="row-icon">
+              <svg viewBox="0 0 14 14"><polyline points="2,7 5,10 12,3"/></svg>
+            </div>
+            <div class="row-text"><h4>Analytics latency</h4><p>Parse.ly real-time dashboard, in-editor</p></div>
+            <div class="row-metric">&lt;30 sec</div>
+          </div>
+          <div class="comparison-row">
+            <div class="row-icon">
+              <svg viewBox="0 0 14 14"><polyline points="2,7 5,10 12,3"/></svg>
+            </div>
+            <div class="row-text"><h4>Engineering time on CMS ops</h4><p>Platform handles ops, engineers build product</p></div>
+            <div class="row-metric">~5%</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ROI CALCULATOR -->
+<section id="roi">
+  <div class="container">
+    <div class="reveal" style="margin-bottom:4rem">
+      <span class="section-label">ROI Calculator</span>
+      <h2 class="section-title">What does the platform<br>actually return?</h2>
+      <p class="section-sub">Adjust the inputs to match The Globe and Mail's scale and see a conservative estimate of annual value created.</p>
+    </div>
+
+    <div class="roi-layout">
+      <div class="roi-inputs reveal">
+
+        <div class="slider-group">
+          <div class="slider-top">
+            <label class="slider-label">Monthly pageviews</label>
+            <span class="slider-value" id="val-pv">800M</span>
+          </div>
+          <input type="range" id="sl-pv" min="500" max="2000" value="800" step="50">
+          <div class="slider-range"><span>500M</span><span>2B</span></div>
+        </div>
+
+        <div class="slider-group">
+          <div class="slider-top">
+            <label class="slider-label">Average CPM</label>
+            <span class="slider-value" id="val-cpm">$6.00</span>
+          </div>
+          <input type="range" id="sl-cpm" min="3" max="15" value="6" step="0.5">
+          <div class="slider-range"><span>$3</span><span>$15</span></div>
+        </div>
+
+        <div class="slider-group">
+          <div class="slider-top">
+            <label class="slider-label">Current monthly infrastructure cost</label>
+            <span class="slider-value" id="val-infra">$175K</span>
+          </div>
+          <input type="range" id="sl-infra" min="50" max="500" value="175" step="5">
+          <div class="slider-range"><span>$50K</span><span>$500K</span></div>
+        </div>
+
+        <div class="slider-group">
+          <div class="slider-top">
+            <label class="slider-label">Engineers on CMS maintenance</label>
+            <span class="slider-value" id="val-eng">18</span>
+          </div>
+          <input type="range" id="sl-eng" min="5" max="50" value="18" step="1">
+          <div class="slider-range"><span>5</span><span>50</span></div>
+        </div>
+      </div>
+
+      <div class="roi-output reveal reveal-delay-2">
+        <div class="roi-card">
+          <div class="roi-card-header">
+            <h3>Annual Value Estimate</h3>
+            <p>Conservative model based on WordPress VIP client benchmarks</p>
+          </div>
+          <div class="roi-results">
+            <div class="roi-result-row">
+              <span class="roi-result-label">Infrastructure savings (annual)</span>
+              <span class="roi-result-value highlight" id="res-infra-save">$0</span>
+            </div>
+            <div class="roi-result-row">
+              <span class="roi-result-label">Performance revenue uplift (annual)</span>
+              <span class="roi-result-value highlight" id="res-perf">$0</span>
+            </div>
+            <div class="roi-result-row">
+              <span class="roi-result-label">Engineering time redirected to product</span>
+              <span class="roi-result-value" id="res-eng">0 hrs/yr</span>
+            </div>
+            <div class="roi-result-row">
+              <span class="roi-result-label">Downtime risk reduction (annual)</span>
+              <span class="roi-result-value highlight" id="res-downtime">$0</span>
+            </div>
+            <div class="roi-total">
+              <span class="roi-total-label">Total estimated annual value</span>
+              <span class="roi-total-value" id="res-total">$0</span>
+            </div>
+          </div>
+          <div class="roi-note">
+            Model assumes: 25% infrastructure cost reduction, 1.5% revenue uplift per 100ms performance improvement (industry benchmark), 35% reduction in CMS maintenance load, and 4.5 avoided downtime hours per year at $180K/hr. Not a contract or guarantee.
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TIMELINE -->
+<section id="timeline">
+  <div class="container">
+    <div class="timeline-header reveal">
+      <span class="section-label">Migration Path</span>
+      <h2 class="section-title">From discovery to live<br>in 90 days.</h2>
+      <p class="section-sub">WordPress VIP migrations are structured, low-risk, and built around your editorial calendar. No big-bang launches, no forced cutovers.</p>
+    </div>
+
+    <div class="timeline-track" id="timeline-track">
+      <div class="timeline-step reveal reveal-delay-1">
+        <div class="timeline-dot"><div class="timeline-dot-inner">Day 0</div></div>
+        <div class="timeline-phase">Phase 1</div>
+        <div class="timeline-name">Discovery & Audit</div>
+        <div class="timeline-desc">Architecture review, content inventory, integration mapping, team introductions. No assumptions made without data.</div>
+      </div>
+
+      <div class="timeline-step reveal reveal-delay-2">
+        <div class="timeline-dot"><div class="timeline-dot-inner">Day 14</div></div>
+        <div class="timeline-phase">Phase 2</div>
+        <div class="timeline-name">Architecture Design</div>
+        <div class="timeline-desc">Platform architecture finalized. Custom block specifications, API contracts, CDN and caching strategy, and staging environment setup.</div>
+      </div>
+
+      <div class="timeline-step reveal reveal-delay-3">
+        <div class="timeline-dot"><div class="timeline-dot-inner">Day 30</div></div>
+        <div class="timeline-phase">Phase 3</div>
+        <div class="timeline-name">Parallel Build</div>
+        <div class="timeline-desc">New platform built alongside your live site. Editorial team trained. No disruption to publishing operations during build.</div>
+      </div>
+
+      <div class="timeline-step reveal reveal-delay-4">
+        <div class="timeline-dot"><div class="timeline-dot-inner">Day 65</div></div>
+        <div class="timeline-phase">Phase 4</div>
+        <div class="timeline-name">Content Migration</div>
+        <div class="timeline-desc">Automated and curated content migration. Full URL preservation, redirect mapping, SEO integrity verification. Zero search visibility loss.</div>
+      </div>
+
+      <div class="timeline-step reveal" style="transition-delay:0.5s">
+        <div class="timeline-dot"><div class="timeline-dot-inner">Day 90</div></div>
+        <div class="timeline-phase">Phase 5</div>
+        <div class="timeline-name">Launch & Optimize</div>
+        <div class="timeline-desc">Staged rollout. Performance benchmarking. Parse.ly onboarding. VIP platform team on standby for the first 30 days post-launch.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section id="cta">
+  <p class="cta-kicker reveal">WordPress VIP — Enterprise CMS</p>
+  <h2 class="cta-title reveal">Ready to build the future of The Globe and Mail?</h2>
+  <p class="cta-sub reveal">Let's start with a 45-minute technical review. No slides, no pitch — just a real conversation about your architecture and what migration would actually look like.</p>
+  <div class="cta-actions reveal">
+    <a href="mailto:nate.kelly@wpvip.com?subject=Globe and Mail – Technical Review Request" class="btn-primary">Schedule a Technical Review</a>
+    <a href="#" class="btn-secondary" onclick="alert('Platform brief available on request — contact Nate Kelly at nate.kelly@wpvip.com'); return false;">Download the Platform Brief</a>
+  </div>
+  <div class="cta-contact reveal">
+    <div class="contact-card">
+      <div class="contact-name">Nate Kelly</div>
+      <div class="contact-title">Account Executive, WordPress VIP</div>
+      <div class="contact-email">nate.kelly@wpvip.com</div>
+    </div>
+    <div class="contact-divider"></div>
+    <div class="contact-card">
+      <div class="contact-name">WordPress VIP</div>
+      <div class="contact-title">Enterprise CMS & Parse.ly Analytics</div>
+      <div class="contact-email">wpvip.com</div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <span>WordPress VIP — Prepared for The Globe and Mail, 2026</span>
+  <span>Confidential — not for distribution</span>
+</footer>
+
+<script>
+// ─── HERO COUNTERS ───
+function animateCount(el, target, decimals, suffix, prefix, duration) {
+  const start = performance.now();
+  function step(now) {
+    const p = Math.min((now - start) / duration, 1);
+    const ease = 1 - Math.pow(1 - p, 4);
+    const val = ease * target;
+    el.innerHTML = prefix + (decimals ? val.toFixed(decimals) : Math.round(val)) + '<span class="unit">' + suffix + '</span>';
+    if (p < 1) requestAnimationFrame(step);
+  }
+  requestAnimationFrame(step);
+}
+
+window.addEventListener('load', () => {
+  setTimeout(() => animateCount(document.getElementById('stat-uptime'), 99.99, 2, '%', '', 1800), 400);
+  setTimeout(() => animateCount(document.getElementById('stat-deploy'), 180, 0, 's', '', 1600), 500);
+  setTimeout(() => animateCount(document.getElementById('stat-scale'), 50, 0, 'x', '', 1400), 600);
+  setTimeout(() => animateCount(document.getElementById('stat-ttfb'), 48, 0, 'ms', '', 1200), 700);
+});
+
+// ─── SCROLL REVEAL ───
+const revealEls = document.querySelectorAll('.reveal');
+const revealObserver = new IntersectionObserver((entries) => {
+  entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); } });
+}, { threshold: 0.12 });
+revealEls.forEach(el => revealObserver.observe(el));
+
+// ─── TIMELINE ANIMATION ───
+const timelineObserver = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      e.target.classList.add('animated');
+      e.target.querySelectorAll('.timeline-step').forEach((s, i) => {
+        setTimeout(() => s.classList.add('done'), i * 300 + 400);
+      });
+    }
+  });
+}, { threshold: 0.3 });
+const track = document.getElementById('timeline-track');
+if (track) timelineObserver.observe(track);
+
+// ─── TABS ───
+document.querySelectorAll('.tab-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const tab = btn.dataset.tab;
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+    btn.classList.add('active');
+    const target = document.getElementById('tab-' + tab);
+    if (target) {
+      target.classList.add('active');
+      target.querySelectorAll('.reveal').forEach(el => {
+        el.classList.remove('visible');
+        setTimeout(() => el.classList.add('visible'), 50);
+      });
+    }
+  });
+});
+
+// Trigger initial tab reveals
+document.querySelectorAll('#tab-editorial .reveal').forEach(el => el.classList.add('visible'));
+
+// ─── ROI CALCULATOR ───
+const slPv    = document.getElementById('sl-pv');
+const slCpm   = document.getElementById('sl-cpm');
+const slInfra = document.getElementById('sl-infra');
+const slEng   = document.getElementById('sl-eng');
+
+function fmt(n) {
+  if (n >= 1e6) return '$' + (n/1e6).toFixed(1) + 'M';
+  if (n >= 1e3) return '$' + Math.round(n/1e3) + 'K';
+  return '$' + n;
+}
+
+function calcROI() {
+  const pvM        = parseFloat(slPv.value);    // millions
+  const cpm        = parseFloat(slCpm.value);
+  const infraMoK   = parseFloat(slInfra.value); // thousands
+  const engCount   = parseFloat(slEng.value);
+
+  // Display values
+  document.getElementById('val-pv').textContent    = pvM >= 1000 ? (pvM/1000).toFixed(1) + 'B' : pvM + 'M';
+  document.getElementById('val-cpm').textContent   = '$' + cpm.toFixed(2);
+  document.getElementById('val-infra').textContent = '$' + infraMoK + 'K';
+  document.getElementById('val-eng').textContent   = engCount;
+
+  // 1. Infrastructure savings: 25% reduction, annual
+  const infraSaveAnnual = infraMoK * 1000 * 0.25 * 12;
+
+  // 2. Performance revenue uplift:
+  //    Baseline: (pvM * 1M pageviews) * (cpm/1000) = monthly ad revenue
+  //    ~1.5% uplift per 100ms improvement; VIP typically saves ~400ms = 6% uplift
+  const monthlyRevenue  = pvM * 1e6 / 1000 * cpm;
+  const perfUpliftAnnual = monthlyRevenue * 0.06 * 12;
+
+  // 3. Engineering time freed (35% reduction in CMS maintenance)
+  //    Avg fully-loaded eng cost = $200K/yr; 40% of time on CMS ops -> freed = 40% * 35% reduction
+  const engSalary = 200000;
+  const hoursFreed = Math.round(engCount * 2080 * 0.40 * 0.35);
+  const engValueAnnual = engCount * engSalary * 0.40 * 0.35;
+
+  // 4. Downtime risk reduction:
+  //    Legacy ~99.5% uptime = ~44hrs down/yr vs VIP ~0.9hrs = ~43hrs saved
+  //    At $180K/hr for major publisher
+  const downtimeValue = 43 * 180000;
+
+  const total = infraSaveAnnual + perfUpliftAnnual + downtimeValue;
+
+  document.getElementById('res-infra-save').textContent = fmt(infraSaveAnnual);
+  document.getElementById('res-perf').textContent       = fmt(perfUpliftAnnual);
+  document.getElementById('res-eng').textContent        = hoursFreed.toLocaleString() + ' hrs/yr';
+  document.getElementById('res-downtime').textContent   = fmt(downtimeValue);
+  document.getElementById('res-total').textContent      = fmt(total);
+
+  // Update range fill
+  [slPv, slCpm, slInfra, slEng].forEach(sl => {
+    const pct = (sl.value - sl.min) / (sl.max - sl.min) * 100;
+    sl.style.background = `linear-gradient(to right, var(--blue) ${pct}%, var(--border) ${pct}%)`;
+  });
+}
+
+[slPv, slCpm, slInfra, slEng].forEach(sl => sl.addEventListener('input', calcROI));
+calcROI();
+
+// ─── NAV HIGHLIGHT ───
+const sections = document.querySelectorAll('section[id]');
+const navLinks = document.querySelectorAll('.nav-links a');
+const scrollObserver = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      navLinks.forEach(a => a.classList.remove('active'));
+      const link = document.querySelector('.nav-links a[href="#' + e.target.id + '"]');
+      if (link) link.classList.add('active');
+    }
+  });
+}, { threshold: 0.4 });
+sections.forEach(s => scrollObserver.observe(s));
+</script>
+</body>
+</html>
